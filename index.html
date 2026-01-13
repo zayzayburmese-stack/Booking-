@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ကိုဇေမိုဘိုင်း - Booking Form</title>
+    <style>
+        :root { --viber-color: #7360f2; --telegram-color: #0088cc; --shop-primary: #d32f2f; }
+        body { font-family: 'Segoe UI', 'Pyidaungsu', sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; }
+        .booking-card { background: #ffffff; padding: 30px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); width: 100%; max-width: 400px; border-top: 8px solid var(--shop-primary); }
+        .shop-header { text-align: center; margin-bottom: 25px; }
+        .shop-header h1 { margin: 0; color: var(--shop-primary); font-size: 26px; }
+        .shop-header p { color: #555; font-size: 13px; margin: 5px 0 0 0; line-height: 1.5; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; color: #333; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 10px; box-sizing: border-box; }
+        .btn-group { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 20px; }
+        .btn { padding: 14px; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; color: white; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .viber { background-color: var(--viber-color); }
+        .telegram { background-color: var(--telegram-color); }
+        .footer { text-align: center; font-size: 12px; color: #888; margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="booking-card">
+        <div class="shop-header">
+            <h1>ကိုဇေမိုဘိုင်း</h1>
+            <p>ညောင်စာရေးမြို့၊ လမ်းရှည်ရပ်ကွက်</p>
+            <p style="font-weight: bold; color: #333; margin-top: 10px;">📲 ဖုန်းပြင်ရန် Booking ယူပါ</p>
+        </div>
+        <form id="bookingForm">
+            <div class="form-group">
+                <label>👤 နာမည်</label>
+                <input type="text" id="custName" placeholder="သင့်အမည်" required>
+            </div>
+            <div class="form-group">
+                <label>📞 ဆက်သွယ်ရန်ဖုန်း</label>
+                <input type="tel" id="custPhone" placeholder="၀၉xxxxxxxxx" required>
+            </div>
+            <div class="form-group">
+                <label>📱 ဖုန်းမော်ဒယ်</label>
+                <input type="text" id="phoneModel" placeholder="ဥပမာ - Vivo V20" required>
+            </div>
+            <div class="form-group">
+                <label>🛠 ဖြစ်နေသည့် ပြဿနာ</label>
+                <select id="problem">
+                    <option value="မျက်နှာပြင်ကွဲ (Screen)">မျက်နှာပြင်ကွဲ (Screen)</option>
+                    <option value="ဘက်ထရီလဲလှယ် (Battery)">ဘက်ထရီလဲလှယ် (Battery)</option>
+                    <option value="ပါဝါမတက် (Power)">ပါဝါမတက် (Power)</option>
+                    <option value="ရေဝင်/ဆော့ဝဲလ် (Water/Software)">ရေဝင်/ဆော့ဝဲလ်</option>
+                    <option value="အခြားပြဿနာ">အခြား...</option>
+                </select>
+            </div>
+            <div class="btn-group">
+                <button type="button" class="btn viber" onclick="sendTo('viber')">Viber မှတစ်ဆင့် ပို့မည်</button>
+                <button type="button" class="btn telegram" onclick="sendTo('telegram')">Telegram မှတစ်ဆင့် ပို့မည်</button>
+            </div>
+        </form>
+        <div class="footer">ဆက်သွယ်ရန် - 09 794 816 825</div>
+    </div>
+    <script>
+        function sendTo(platform) {
+            const name = document.getElementById('custName').value;
+            const phone = document.getElementById('custPhone').value;
+            const model = document.getElementById('phoneModel').value;
+            const problem = document.getElementById('problem').value;
+            if(!name || !phone || !model) { alert("အချက်အလက် ပြည့်စုံစွာ ဖြည့်ပေးပါခင်ဗျာ။"); return; }
+            const myNumber = "959794816825";
+            const message = `ကိုဇေမိုဘိုင်း (Booking)\n--------------------\nအမည်: ${name}\nဖုန်း: ${phone}\nModel: ${model}\nပြဿနာ: ${problem}\n--------------------\nညောင်စာရေးမြို့၊ လမ်းရှည်ရပ်ကွက်`;
+            const encodedMessage = encodeURIComponent(message);
+            if (platform === 'viber') { window.location.href = `viber://chat?number=${myNumber}&draft=${encodedMessage}`; }
+            else if (platform === 'telegram') { window.location.href = `https://t.me/+${myNumber}?text=${encodedMessage}`; }
+        }
+    </script>
+</body>
+</html>
